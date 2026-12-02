@@ -1,1706 +1,307 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEQQI | AI Digital Transformation Consultancy</title>
-    <meta name="description"
-        content="TEQQI helps organizations assess, design, and implement practical AI transformation that improves operations, customer experiences, and decision-making.">
-    <link rel="canonical" href="https://theteqqi.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://theteqqi.com/">
-    <meta property="og:title" content="TEQQI | AI Digital Transformation Consultancy">
-    <meta property="og:description"
-        content="Business and technology transformation assessment, AI and workflow automation, and systems modernization for organizations ready to improve how they work.">
-    <meta property="og:image" content="https://i.imgur.com/LkLSQpr.png">
-    <meta property="og:site_name" content="TEQQI">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TEQQI | AI Digital Transformation Consultancy">
-    <meta name="twitter:description"
-        content="Business and technology transformation assessment, AI and workflow automation, and systems modernization for organizations ready to improve how they work.">
-    <meta name="twitter:image" content="https://i.imgur.com/LkLSQpr.png">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/LkLSQpr.png">
-
-    <!-- Core Dependencies -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script src="https://unpkg.com/split-type"></script>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "TEQQI",
-            "url": "https://theteqqi.com/",
-            "email": "info@byteqqi.com",
-            "description": "AI digital transformation consultancy helping organizations assess, design, and implement practical AI-enabled systems and workflows.",
-            "sameAs": [
-                "https://www.linkedin.com/company/theteqqi",
-                "https://www.instagram.com/THETEQQI"
-            ]
-        }
-    </script>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-
-        /* CUSTOM FONT: Inter */
-:root {
-            --bg-color: #fafafa;
-            /* Light Gray Background */
-            --zinc-700: #3f3f46;
-            --text-main: #18181b;
-            /* Almost Black Text */
-        }
-
-        /* RESTORE INTER FOR TITLES */
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6,
-        .hero-title,
-        .menu-link,
-        .font-black,
-        .font-bold {
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-
-        /* TYPOGRAPHY OVERRIDES - Adjusted to fit and overlap perfectly */
-        .hero-title {
-            font-size: clamp(3rem, 15vw, 30rem);
-            font-weight: 900;
-            line-height: 0.8;
-            letter-spacing: -0.06em;
-            text-transform: uppercase;
-        }
-
-
-        /* The Zinc-to-White Gradient for "PRODUCT-LED" */
-        .gradient-text {
-            background: linear-gradient(90deg, var(--zinc-700) 0%, #a1a1aa 50%, var(--zinc-700) 100%);
-            background-size: 200% auto;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-        }
-
-        /* Hero Gradient (Dark Grey to White) matching user request */
-        .gradient-text-hero {
-            background: linear-gradient(90deg, #52525b 0%, #ffffff 100%);
-            /* Zinc-600 to White */
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            /* Ensure gradient covers the text properly */
-            width: fit-content;
-            padding-right: 0.2em;
-        }
-
-        /* TEXT REVEAL ANIMATION */
-        .reveal-text {
-            kerning: none;
-        }
-
-        .reveal-text .line {
-            overflow: hidden;
-            padding-bottom: 0.1em;
-            /* Prevent descender clipping */
-        }
-
-        .reveal-text .word {
-            transform-origin: 0% 100%;
-            will-change: transform, opacity;
-        }
-
-
-
-
-        /* The Minimalist Outline for "EXCELLENCE" */
-        .stroke-text {
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
-            color: transparent !important;
-            display: inline-block;
-        }
-
-
-        /* NOISE TEXTURE */
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            pointer-events: none;
-            opacity: 0.035;
-            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-            mix-blend-mode: overlay;
-            /* Better blending on light bg */
-        }
-
-
-        /* MENU ANIMATIONS */
-        .menu-link-wrapper {
-            overflow: hidden;
-        }
-
-        .menu-link {
-            transform: translateY(100%);
-            transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
-        }
-
-        .menu-open .menu-link {
-            transform: translateY(0);
-        }
-
-
-        /* Menu Indicator Styles */
-        .menu-indicator {
-            opacity: 0;
-            transform: translateX(-30px);
-            transition: all 0.5s cubic-bezier(0.85, 0, 0.15, 1);
-            display: inline-flex;
-            align-items: center;
-            margin-right: 0.2em;
-        }
-
-        .menu-link:hover .menu-indicator {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-
-        /* SCROLL INDICATOR */
-        .scroll-line {
-            width: 1px;
-            height: 60px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
-            /* Darker for light mode */
-        }
-
-
-        /* MASKING FOR REVEALS */
-        .mask-wrap {
-            overflow: hidden;
-            padding: 0.2em 0;
-            /* Added padding to prevent clipping of high/low letters and stroke */
-        }
-
-        .mask-inner {
-            display: block;
-            transform: translateY(105%);
-        }
-
-
-        .hidden-section {
-            display: none;
-        }
-
-
-        /* BRUTALIST BORDERS - ADAPTIVE */
-        .b-border-10 {
-            border-color: rgba(0, 0, 0, 0.1);
-        }
-
-        .nav-dark-theme {
-            background-color: rgba(0, 0, 0, 0.05) !important;
-            border-color: rgba(0, 0, 0, 0.2) !important;
-            color: #000000 !important;
-        }
-
-        .nav-dark-theme:hover {
-            background-color: rgba(0, 0, 0, 0.1) !important;
-        }
-
-        .dark-mode-section .b-border-10,
-        .bg-zinc-950 .b-border-10,
-        .bg-black .b-border-10 {
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* Legacy support if needed, or specific for Hero/Nav overlays */
-        .b-white-10 {
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* PINNED PANELS CSS */
-
-        .slides-wrapper {
-            position: relative;
-            width: 100%;
-            /* margin-top: 63px; Removed fixed margin as we control layout */
-            padding-top: 10vh;
-            /* Add breathing room from previous section */
-            padding-bottom: 0;
-        }
-
-        .pinned-section {
-            width: 100%;
-            height: 100vh;
-            /* Full viewport height for pinning */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            /* text-align: center; */
-            position: relative;
-            box-sizing: border-box;
-            background: var(--bg-color);
-            /* Default to bg-color */
-            overflow: hidden;
-            /* border-radius: 10px; Removed border radius for full-width feel, or keep if desired */
-        }
-
-        .pinned-section-inner {
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* ensure content fits nicely */
-        .pinned-content-wrapper {
-            max-width: 1400px;
-            width: 100%;
-            padding: 0 4vw;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        /* VERTICAL MARQUEE CSS */
-        .marquee-container {
-            position: relative;
-            overflow: hidden;
-            height: 400px;
-            /* Adjust as needed */
-            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-        }
-
-        .marquee-track {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            /* Spacing between items */
-            animation: marquee-vertical 20s linear infinite;
-        }
-
-
-
-        @keyframes marquee-vertical {
-            0% {
-                transform: translateY(0);
-            }
-
-            100% {
-                transform: translateY(-50%);
-            }
-
-            /* Moves up by 50% because we will duplicate the content once. 
-               The content height is 100% (original) + 100% (duplicate) = 200%. 
-               Moving 50% of 200% = 100% (the length of original content), seamless loop. */
-        }
-
-        .marquee-track>div {
-            font-family: 'Inter', sans-serif !important;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TEQQI helps portfolio companies improve operational efficiency with AI and measure the impact on EBITDA.">
+  <title>TEQQI | Efficiency That Pays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Inter:wght@300;400;500;600&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rebuild/assets/hero-only.css">
+  <script src="rebuild/assets/site.js" defer></script>
 </head>
+<body class="hero-page" data-rebuild-page data-root="rebuild">
+  <header class="hero-header">
+    <a class="wordmark" href="/" aria-label="TEQQI home"><img class="teqqi-logo" src="rebuild/assets/images/logo.png" alt=""></a>
+    <button class="nav-trigger" type="button" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+  </header>
 
-<body class="selection:bg-white selection:text-black">
-
-
-    <div class="noise-overlay"></div>
-
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-[150] flex justify-between items-center px-6 py-8 md:px-12 text-white">
-        <a href="index.html" class="flex items-center cursor-pointer group">
-            <img id="main-logo" src="https://i.imgur.com/LkLSQpr.png" alt="Teqqi"
-                class="h-12 md:h-16 group-hover:scale-110 transition-transform duration-300">
-        </a>
-
-        <button type="button" id="nav-trigger"
-            class="flex items-center gap-4 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full border b-white-10 transition-all text-white">
-            <span id="nav-label" class="text-[10px] font-bold uppercase tracking-widest">Menu</span>
-            <span id="nav-icon"
-                class="relative w-4 h-4 transition-transform duration-500 flex items-center justify-center">
-                <i data-lucide="plus" stroke-width="3"></i>
-            </span>
-        </button>
-    </nav>
-
-
-    <!-- Off-Canvas Split Menu -->
-    <div id="menu-container"
-        class="fixed inset-0 bg-[#0c0c0c] z-[140] flex pointer-events-none translate-y-[-100%] overflow-hidden">
-        <!-- Left Side: Nav -->
-        <div class="w-full lg:w-1/2 h-full flex flex-col justify-between px-8 md:px-24 py-24">
-            <div class="space-y-3 flex-1 flex flex-col justify-center">
-                <div class="menu-link-wrapper">
-                    <a href="javascript:void(0)"
-                        class="menu-link flex items-center hero-title !text-4xl md:!text-6xl transition-all duration-300 hover:translate-x-4 text-white"
-                        data-idx="0" onclick="navigate('home')">
-                        <span class="menu-indicator"><i data-lucide="arrow-right"
-                                class="w-8 h-8 md:w-14 md:h-14"></i></span>
-                        Home
-                    </a>
-                </div>
-                <div class="menu-link-wrapper">
-                    <a href="index.html#about" onclick="scrollToAbout(); return false;"
-                        class="menu-link flex items-center hero-title !text-4xl md:!text-6xl transition-all duration-300 hover:translate-x-4 text-white"
-                        data-idx="1">
-                        <span class="menu-indicator"><i data-lucide="arrow-right"
-                                class="w-8 h-8 md:w-14 md:h-14"></i></span>
-                        About
-                    </a>
-                </div>
-                <div class="menu-link-wrapper group/services">
-                    <div class="flex flex-col">
-                        <a href="javascript:void(0)"
-                            class="menu-link flex items-center hero-title !text-4xl md:!text-6xl transition-all duration-300 hover:translate-x-4 text-white"
-                            data-idx="2" onclick="toggleServicesDropdown()">
-                            <span class="menu-indicator"><i data-lucide="arrow-right"
-                                    class="w-8 h-8 md:w-14 md:h-14"></i></span>
-                            Services
-                            <i data-lucide="chevron-down"
-                                class="ml-4 w-6 h-6 md:w-10 md:h-10 transition-transform duration-500"
-                                id="services-chevron"></i>
-                        </a>
-                        <!-- Services Submenu -->
-                        <div id="services-submenu"
-                            class="hidden overflow-hidden pl-10 md:pl-24 space-y-3 md:space-y-4 mt-3 pb-3">
-                            <div class="overflow-hidden">
-                                <a href="transformation-assessment.html"
-                                    class="block text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-500 hover:text-blue-600 transition-colors">Business &amp; Technology Transformation Assessment</a>
-                            </div>
-                            <div class="overflow-hidden">
-                                <a href="ai-workflow-automation.html"
-                                    class="block text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-500 hover:text-blue-600 transition-colors">AI &amp; Workflow Automation Implementation</a>
-                            </div>
-                            <div class="overflow-hidden">
-                                <a href="systems-modernization.html"
-                                    class="block text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-500 hover:text-blue-600 transition-colors">Business Systems Integration &amp; Modernization</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="menu-link-wrapper">
-                    <a href="portfolio.html"
-                        class="menu-link flex items-center hero-title !text-4xl md:!text-6xl transition-all duration-300 hover:translate-x-4 text-white"
-                        data-idx="3">
-                        <span class="menu-indicator"><i data-lucide="arrow-right"
-                                class="w-8 h-8 md:w-14 md:h-14"></i></span>
-                        Portfolio
-                    </a>
-                </div>
-                <div class="menu-link-wrapper">
-                    <a href="contact.html"
-                        class="menu-link flex items-center hero-title !text-4xl md:!text-6xl transition-all duration-300 hover:translate-x-4 text-white"
-                        data-idx="4">
-                        <span class="menu-indicator"><i data-lucide="arrow-right"
-                                class="w-8 h-8 md:w-14 md:h-14"></i></span>
-                        Connect
-                    </a>
-                </div>
-            </div>
-
-            <!-- Bottom email link -->
-            <div class="mt-auto">
-                <a href="mailto:info@byteqqi.com"
-                    class="flex items-center justify-between py-6 border-t border-zinc-800 group hover:border-white transition-colors">
-                    <span
-                        class="text-xs font-bold uppercase tracking-[0.3em] text-zinc-500 group-hover:text-white">Start
-                        a project: info@byteqqi.com</span>
-                    <i data-lucide="arrow-right" class="group-hover:translate-x-4 transition-transform text-white"></i>
-                </a>
-            </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-orbits" viewBox="0 0 1680 945" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="arc-haze" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="15"></feGaussianBlur></filter>
+          <filter id="arc-glow" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="4.5"></feGaussianBlur></filter>
+          <linearGradient id="top-silver" x1="680" y1="230" x2="1680" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b1b1b"></stop><stop offset=".19" stop-color="#8c8c88"></stop><stop offset=".45" stop-color="#f4f4ee"></stop><stop offset=".7" stop-color="#a5a5a1"></stop><stop offset="1" stop-color="#171717"></stop></linearGradient>
+          <linearGradient id="bottom-silver" x1="215" y1="945" x2="1140" y2="706" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#151515"></stop><stop offset=".22" stop-color="#7c7c78"></stop><stop offset=".52" stop-color="#f2f2ec"></stop><stop offset=".79" stop-color="#93938f"></stop><stop offset="1" stop-color="#191919"></stop></linearGradient>
+        </defs>
+        <g class="silver-arc silver-arc-top">
+          <path class="arc-halo" d="M 680 230 C 960 170, 1280 160, 1680 90"></path><path class="arc-glow" d="M 680 230 C 960 170, 1280 160, 1680 90"></path><path class="arc-core" d="M 680 230 C 960 170, 1280 160, 1680 90"></path>
+        </g>
+        <g class="silver-arc silver-arc-bottom">
+          <path class="arc-halo" d="M 215 945 C 505 830, 805 772, 1140 706"></path><path class="arc-glow" d="M 215 945 C 505 830, 805 772, 1140 706"></path><path class="arc-core" d="M 215 945 C 505 830, 805 772, 1140 706"></path>
+        </g>
+      </svg>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Efficiency<br>that pays.</h1>
         </div>
-
-
-        <!-- Right Side: Imagery -->
-        <div class="hidden lg:block w-1/2 h-full relative bg-zinc-950 border-l b-white-10 overflow-hidden">
-            <!-- Home -->
-            <div id="img-0" class="menu-img absolute inset-0 opacity-100 transition-all duration-700 scale-100">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200"
-                    alt="" class="w-full h-full object-cover grayscale brightness-50">
-            </div>
-            <!-- About -->
-            <div id="img-1" class="menu-img absolute inset-0 opacity-0 transition-all duration-700 scale-110">
-                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=1200"
-                    alt="" class="w-full h-full object-cover grayscale brightness-50">
-            </div>
-            <!-- Services -->
-            <div id="img-2" class="menu-img absolute inset-0 opacity-0 transition-all duration-700 scale-110">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200"
-                    alt="" class="w-full h-full object-cover grayscale brightness-50">
-            </div>
-            <!-- Portfolio -->
-            <div id="img-3" class="menu-img absolute inset-0 opacity-0 transition-all duration-700 scale-110">
-                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=1200"
-                    alt="" class="w-full h-full object-cover grayscale brightness-50">
-            </div>
-            <!-- Connect -->
-            <div id="img-4" class="menu-img absolute inset-0 opacity-0 transition-all duration-700 scale-110">
-                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=1200"
-                    alt="" class="w-full h-full object-cover grayscale brightness-50">
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-l from-transparent to-[#0c0c0c]/40"></div>
+        <div class="hero-workflow" aria-label="Illustration of a workflow moving from intake through AI processing and human review to delivery"><img src="TEQQI-Animated-Workflow.svg" alt="Workflow diagram showing intake, AI processing, human review, and delivery"></div>
+        <div class="hero-bottom">
+          <div class="hero-bottom-copy">
+            <p class="eyebrow">AI transformation for private equity</p>
+            <p>We help portfolio companies improve operational efficiency with AI and measure the impact on EBITDA.</p>
+          </div>
+          <span class="hero-arrow" aria-hidden="true"></span>
+          <a class="hero-cta" href="rebuild/services.html">Explore AI services <span aria-hidden="true">↗</span></a>
         </div>
-    </div>
-
-
-    <!-- Main Container -->
-    <div id="page-wrapper">
-
-        <!-- HOME PAGE -->
-        <div id="home-view">
-            <!-- OPENING HERO -->
-            <section id="hero-wrapper"
-                class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080808] dark-mode-section">
-                <div class="absolute inset-0 noise-overlay opacity-30"></div>
-                <div class="relative z-10 flex flex-col items-center justify-center text-center">
-                    <h1>
-                        <span class="hero-title gradient-text-hero block leading-none whitespace-nowrap">Let's</span>
-                        <span class="hero-title gradient-text-hero block leading-none whitespace-nowrap">Build.</span>
-                    </h1>
-                </div>
-                <div
-                    class="absolute bottom-12 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-4 opacity-40">
-                    <span class="text-[8px] font-mono tracking-[0.6em] uppercase text-zinc-600">Scroll</span>
-                    <div class="scroll-line"></div>
-                </div>
-            </section>
-
-            <!-- ABOUT / TEQQI INTRODUCTION -->
-            <section id="about"
-                class="relative min-h-screen overflow-hidden bg-[#080808] text-white flex items-center justify-center px-6 py-32 md:px-12">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000"
-                    class="absolute inset-0 h-full w-full object-cover grayscale brightness-75"
-                    alt="Modern office towers viewed from below">
-                <div class="absolute inset-0 bg-black/60"></div>
-                <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-                    <span class="mb-6 rounded-full border border-white/40 bg-black/20 px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm md:text-sm">AI Digital Transformation Consultancy</span>
-                    <h2 class="mb-6 text-5xl font-black uppercase tracking-tighter text-white md:text-7xl">Transform What Matters.</h2>
-                    <p class="mb-10 max-w-3xl text-lg font-light leading-relaxed text-zinc-200 md:text-xl">
-                        TEQQI helps organizations assess, design, and implement practical AI transformation that improves
-                        operations, customer experiences, and decision-making.
-                    </p>
-                    <div class="flex flex-col justify-center gap-4 sm:flex-row sm:gap-6">
-                        <a href="https://calendly.com/myteqqi/30min"
-                            class="bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-zinc-200">
-                            Discuss a Project
-                        </a>
-                        <a href="services.html"
-                            class="border border-zinc-500 px-8 py-4 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white hover:text-black">
-                            Explore Our Approach
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. MISSION / TRUST SECTION -->
-            <section class="py-32 px-6 md:px-12 bg-white border-t b-border-10 relative z-50">
-                <div class="max-w-[1400px] mx-auto">
-                    <!-- Heading -->
-                    <div class="mb-24 max-w-3xl">
-                        <span class="text-[10px] font-mono uppercase tracking-[0.6em] text-zinc-500 mb-8 block">Our
-                            Focus</span>
-                        <h2
-                            class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8 text-zinc-900">
-                            AI Transformation,<br><span class="text-blue-600">Made Practical.</span>
-                        </h2>
-                        <p class="text-zinc-600 text-lg leading-relaxed max-w-xl">
-                            We start with the way your organization works, identify the AI opportunities worth pursuing,
-                            and help turn the right ones into reliable systems and better ways of working.
-                        </p>
-                    </div>
-
-                    <!-- Card Grid (Creative Layout) -->
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200 border b-border-10">
-
-                        <!-- Card 1: Transformation assessment -->
-                        <a href="transformation-assessment.html"
-                            class="bg-white p-10 min-h-[400px] flex flex-col justify-between group hover:bg-zinc-50 transition-all duration-500 relative overflow-hidden">
-                            <div class="text-blue-600 mb-6">
-                                <i data-lucide="search-check" class="w-8 h-8"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-black text-zinc-900 mb-6 uppercase tracking-tighter">
-                                    Business &amp; Technology<br>Transformation Assessment</h3>
-                                <p
-                                    class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest leading-relaxed mb-6">
-                                    Understand where processes are inefficient, systems fail, and investments can create
-                                    meaningful operational improvement.
-                                </p>
-                            </div>
-                        </a>
-
-                        <!-- Card 2: Implementation -->
-                        <a href="ai-workflow-automation.html"
-                            class="bg-white p-10 min-h-[400px] flex flex-col justify-between group hover:bg-zinc-50 transition-all duration-500 relative overflow-hidden">
-                            <div class="text-blue-600 mb-6">
-                                <i data-lucide="workflow" class="w-8 h-8"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-black text-zinc-900 mb-6 uppercase tracking-tighter">
-                                    AI &amp; Workflow<br>Automation Implementation</h3>
-                                <p
-                                    class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest leading-relaxed mb-6">
-                                    Redesign and automate repetitive business processes, using AI only where it adds
-                                    practical value.
-                                </p>
-                            </div>
-                        </a>
-
-                        <!-- Card 3: Adoption -->
-                        <a href="systems-modernization.html"
-                            class="bg-zinc-900 p-10 min-h-[400px] flex flex-col justify-between group hover:bg-zinc-800 transition-all duration-500 relative overflow-hidden text-white">
-                            <div class="text-blue-500 mb-6">
-                                <i data-lucide="graduation-cap" class="w-8 h-8"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-black text-white mb-6 uppercase tracking-tighter">
-                                    Business Systems<br>Integration &amp; Modernization</h3>
-                                <p
-                                    class="text-zinc-400 text-[10px] font-bold uppercase tracking-widest leading-relaxed mb-6">
-                                    Connect disconnected systems and modernize the workflows between them so information
-                                    moves where it needs to go.
-                                </p>
-                            </div>
-                        </a>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. SERVICES OVERVIEW (Refactored to Pinned Panels) -->
-            <section id="services" class="bg-zinc-50 border-t b-border-10">
-                <!-- Header remains outside or constitutes the start? 
-                     User provided code calls for 'slides-wrapper' containing 'sections'. 
-                     I will wrap the header in the first section or Keep header separate?
-                     The sample has h1 inside the section. I will put the main intro in the scroll flow?
-                     Actually, keeping the header separate before the pinned sections might be better context, 
-                     but the effect works best if it takes over the screen.
-                     I will put the intro in a standard section above, or inside the first panel if it fits.
-                     Let's keep the standard header above the panels for context, then the panels start.
-                -->
-                <div class="py-24 px-6 md:px-12 max-w-[1400px] mx-auto">
-                    <span
-                        class="text-[10px] font-mono uppercase tracking-[0.6em] text-zinc-500 mb-6 block">Capabilities</span>
-                    <h2 class="hero-title !text-[8vw] md:!text-[5vw] gradient-text text-zinc-900">Our
-                        Transformation<br>Services</h2>
-                </div>
-
-                <div class="slides-wrapper">
-                    <!-- Section 1: Transformation assessment -->
-                    <section class="pinned-section bg-white text-zinc-900 border-t b-border-10">
-                        <div class="pinned-section-inner">
-                            <div class="pinned-content-wrapper p-8 md:p-12">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center h-full">
-                                    <div class="lg:col-span-6 min-w-0">
-                                        <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tighter mb-8 break-words">
-                                            Business &amp; Technology<br>Transformation<br>Assessment</h1>
-                                        <p class="text-xl md:text-2xl text-zinc-600 font-light leading-relaxed mb-8">
-                                            Identify process inefficiencies, system gaps, automation opportunities, and
-                                            the investments most likely to create meaningful improvement.
-                                        </p>
-                                        <div class="flex flex-col gap-4">
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> Stakeholder Interviews
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> Process &amp; Systems Maps
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> Prioritized Roadmap
-                                            </div>
-                                        </div>
-                                        <div class="mt-8">
-                                            <a href="transformation-assessment.html"
-                                                class="inline-flex items-center gap-2 border-b-2 border-current pb-1 font-bold uppercase tracking-widest text-xs hover:gap-4 transition-all">
-                                                Explore the Assessment <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="lg:col-span-6 h-[50vh] w-full bg-zinc-100 rounded-lg overflow-hidden relative">
-                                        <!-- Placeholder Image or element -->
-                                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=1200"
-                                            alt="Team planning a digital transformation strategy" class="w-full h-full object-cover">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Section 2: AI & workflow automation -->
-                    <section class="pinned-section bg-zinc-100 text-zinc-900 border-t b-border-10">
-                        <div class="pinned-section-inner">
-                            <div class="pinned-content-wrapper p-8 md:p-12">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center h-full">
-                                    <div class="lg:col-span-6 min-w-0">
-                                        <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tighter mb-8 break-words">
-                                            AI &amp; Workflow<br>Automation<br>Implementation</h1>
-                                        <p class="text-xl md:text-2xl text-zinc-600 font-light leading-relaxed mb-8">
-                                            Redesign and automate repetitive business processes, using AI only where it
-                                            adds clear value and supports the way your team actually works.
-                                        </p>
-                                        <div class="flex flex-col gap-4">
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> Automation Design
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> AI-enabled Workflows
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-600 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-600 rounded-full"></div> Training &amp; Rollout
-                                            </div>
-                                        </div>
-                                        <div class="mt-8">
-                                            <a href="ai-workflow-automation.html"
-                                                class="inline-flex items-center gap-2 border-b-2 border-current pb-1 font-bold uppercase tracking-widest text-xs hover:gap-4 transition-all">
-                                                Explore Automation <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="lg:col-span-6 h-[50vh] w-full bg-white rounded-lg overflow-hidden relative">
-                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200"
-                                            alt="Workflow and systems dashboard" class="w-full h-full object-cover">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Section 3: Systems integration -->
-                    <section class="pinned-section bg-zinc-900 text-white border-t b-white-10">
-                        <div class="pinned-section-inner">
-                            <div class="pinned-content-wrapper p-8 md:p-12">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center h-full">
-                                    <div class="lg:col-span-6 min-w-0">
-                                        <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tighter mb-8 break-words">
-                                            Business Systems<br>Integration &amp;<br>Modernization</h1>
-                                        <p class="text-xl md:text-2xl text-zinc-400 font-light leading-relaxed mb-8">
-                                            Connect disconnected business systems and modernize the workflows between
-                                            them without forcing your organization to start from scratch.
-                                        </p>
-                                        <div class="flex flex-col gap-4">
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-400 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div> Integration Architecture
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-400 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div> API &amp; Data Mapping
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-3 text-zinc-400 text-sm font-mono uppercase tracking-wide">
-                                                <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div> Modernized Workflows
-                                            </div>
-                                        </div>
-                                        <div class="mt-8">
-                                            <a href="systems-modernization.html"
-                                                class="inline-flex items-center gap-2 border-b-2 border-current pb-1 font-bold uppercase tracking-widest text-xs hover:gap-4 transition-all">
-                                                Explore Modernization <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="lg:col-span-6 h-[50vh] w-full bg-zinc-800 rounded-lg overflow-hidden relative">
-                                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200"
-                                            alt="Technology strategy workshop" class="w-full h-full object-cover opacity-80">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                </div>
-            </section>
-
-            <!-- 4. WHO WE HELP (Redesigned with Vertical Marquee) -->
-            <section class="py-24 px-6 md:px-12 bg-white border-t b-border-10">
-                <div class="max-w-[1400px] mx-auto">
-                    <span
-                        class="text-[10px] font-mono uppercase tracking-[0.6em] text-zinc-500 mb-8 block">Audience</span>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <div>
-                            <h2
-                                class="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-tight mb-8 text-zinc-900">
-                                Who We Work With
-                            </h2>
-                            <p class="text-zinc-600 text-lg leading-relaxed">
-                                We work with established organizations, professional-service firms, membership groups,
-                                agencies, and growing teams that need technology to support the next stage of their work.
-                            </p>
-                        </div>
-
-                        <!-- Scrolling Business Types List -->
-                        <div class="marquee-container border-l b-border-10 pl-8 md:pl-16">
-                            <div class="marquee-track">
-                                <!-- Original List -->
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-heartbeat text-3xl md:text-4xl text-blue-600"></i>
-                                    Healthcare
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-cross text-3xl md:text-4xl text-zinc-400"></i>
-                                    Churches
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-hands-praying text-3xl md:text-4xl text-blue-600"></i>
-                                    Religious Orgs
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-camera text-3xl md:text-4xl text-zinc-400"></i>
-                                    Influencers
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-microphone-stage text-3xl md:text-4xl text-blue-600"></i>
-                                    Creators
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-storefront text-3xl md:text-4xl text-zinc-400"></i>
-                                    Professional Services
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-rocket-launch text-3xl md:text-4xl text-blue-600"></i>
-                                    Startups
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-graduation-cap text-3xl md:text-4xl text-zinc-400"></i>
-                                    Education
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-scales text-3xl md:text-4xl text-blue-600"></i>
-                                    Law Firms
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-house text-3xl md:text-4xl text-zinc-400"></i>
-                                    Real Estate
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-barbell text-3xl md:text-4xl text-blue-600"></i>
-                                    Fitness &amp; Wellness
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-fork-knife text-3xl md:text-4xl text-zinc-400"></i>
-                                    Restaurants
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-hand-heart text-3xl md:text-4xl text-blue-600"></i>
-                                    Non-Profits
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-bag text-3xl md:text-4xl text-zinc-400"></i>
-                                    E-commerce
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-buildings text-3xl md:text-4xl text-blue-600"></i>
-                                    Agencies
-                                </div>
-
-                                <!-- Duplicate List for Seamless Loop -->
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-heartbeat text-3xl md:text-4xl text-blue-600"></i>
-                                    Healthcare
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-cross text-3xl md:text-4xl text-zinc-400"></i>
-                                    Churches
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-hands-praying text-3xl md:text-4xl text-blue-600"></i>
-                                    Religious Orgs
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-camera text-3xl md:text-4xl text-zinc-400"></i>
-                                    Influencers
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-microphone-stage text-3xl md:text-4xl text-blue-600"></i>
-                                    Creators
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-storefront text-3xl md:text-4xl text-zinc-400"></i>
-                                    Professional Services
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-rocket-launch text-3xl md:text-4xl text-blue-600"></i>
-                                    Startups
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-graduation-cap text-3xl md:text-4xl text-zinc-400"></i>
-                                    Education
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-scales text-3xl md:text-4xl text-blue-600"></i>
-                                    Law Firms
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-house text-3xl md:text-4xl text-zinc-400"></i>
-                                    Real Estate
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-barbell text-3xl md:text-4xl text-blue-600"></i>
-                                    Fitness &amp; Wellness
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-fork-knife text-3xl md:text-4xl text-zinc-400"></i>
-                                    Restaurants
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-hand-heart text-3xl md:text-4xl text-blue-600"></i>
-                                    Non-Profits
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-bag text-3xl md:text-4xl text-zinc-400"></i>
-                                    E-commerce
-                                </div>
-                                <div
-                                    class="flex items-center gap-6 text-xl md:text-3xl font-black uppercase tracking-tighter text-zinc-900 border b-border-10 rounded-full px-8 py-6 bg-white shadow-sm w-fit">
-                                    <i class="ph-duotone ph-buildings text-3xl md:text-4xl text-blue-600"></i>
-                                    Agencies
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. HOW YOU WORK -->
-            <!-- 5. METHODICAL PROCESS -->
-            <!-- 5. METHODICAL PROCESS -->
-            <section id="approach" class="py-24 bg-black text-white border-t border-zinc-900">
-                <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-                    <span
-                        class="text-[10px] font-mono uppercase tracking-[0.6em] text-zinc-500 mb-8 block">Process</span>
-                    <h2 class="text-4xl md:text-6xl font-black mb-24 tracking-tighter uppercase">
-                        From opportunity<br>to adoption
-                    </h2>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[500px] border-t border-zinc-900">
-                        <!-- Left: Navigation -->
-                        <div class="lg:col-span-4 flex flex-col border-r border-zinc-900">
-                            <!-- Step 1 -->
-                            <button type="button" onclick="setProcessStep(0)" id="process-btn-0"
-                                class="process-btn group flex items-center gap-16 py-8 px-6 border-b border-zinc-900 transition-all hover:bg-zinc-900/50 text-left">
-                                <span id="process-num-0"
-                                    class="w-10 h-10 rounded-full border border-blue-600 text-blue-600 flex items-center justify-center text-sm opacity-100 transition-all">
-                                    1</span>
-                                <span id="process-txt-0"
-                                    class="text-xl font-medium text-white transition-colors">Assess</span>
-                            </button>
-                            <!-- Step 2 -->
-                            <button type="button" onclick="setProcessStep(1)" id="process-btn-1"
-                                class="process-btn group flex items-center gap-16 py-8 px-6 border-b border-zinc-900 transition-all hover:bg-zinc-900/50 text-left">
-                                <span id="process-num-1"
-                                    class="w-10 h-10 rounded-full border border-zinc-800 text-zinc-500 flex items-center justify-center text-sm opacity-60 group-hover:border-zinc-600 transition-all">
-                                    2</span>
-                                <span id="process-txt-1"
-                                    class="text-xl font-medium text-zinc-500 group-hover:text-zinc-300 transition-colors">Design</span>
-                            </button>
-                            <!-- Step 3 -->
-                            <button type="button" onclick="setProcessStep(2)" id="process-btn-2"
-                                class="process-btn group flex items-center gap-16 py-8 px-6 border-b border-zinc-900 transition-all hover:bg-zinc-900/50 text-left">
-                                <span id="process-num-2"
-                                    class="w-10 h-10 rounded-full border border-zinc-800 text-zinc-500 flex items-center justify-center text-sm opacity-60 group-hover:border-zinc-600 transition-all">
-                                    3</span>
-                                <span id="process-txt-2"
-                                    class="text-xl font-medium text-zinc-500 group-hover:text-zinc-300 transition-colors">Implement</span>
-                            </button>
-                            <!-- Step 4 -->
-                            <button type="button" onclick="setProcessStep(3)" id="process-btn-3"
-                                class="process-btn group flex items-center gap-16 py-8 px-6 border-b border-zinc-900 transition-all hover:bg-zinc-900/50 text-left">
-                                <span id="process-num-3"
-                                    class="w-10 h-10 rounded-full border border-zinc-800 text-zinc-500 flex items-center justify-center text-sm opacity-60 group-hover:border-zinc-600 transition-all">
-                                    4</span>
-                                <span id="process-txt-3"
-                                    class="text-xl font-medium text-zinc-500 group-hover:text-zinc-300 transition-colors">Adopt</span>
-                            </button>
-                            <!-- Step 5 -->
-                            <button type="button" onclick="setProcessStep(4)" id="process-btn-4"
-                                class="process-btn group flex items-center gap-16 py-8 px-6 border-b border-zinc-900 transition-all hover:bg-zinc-900/50 text-left">
-                                <span id="process-num-4"
-                                    class="w-10 h-10 rounded-full border border-zinc-800 text-zinc-500 flex items-center justify-center text-sm opacity-60 group-hover:border-zinc-600 transition-all">
-                                    5</span>
-                                <span id="process-txt-4"
-                                    class="text-xl font-medium text-zinc-500 group-hover:text-zinc-300 transition-colors">Optimize</span>
-                            </button>
-                        </div>
-
-                        <!-- Right: Content -->
-                        <div class="lg:col-span-8 p-12 lg:p-24 flex flex-col justify-center relative min-h-[400px]">
-                            <!-- Loading / Transition Indicator (Optional) -->
-                            <div id="process-content" class="transition-opacity duration-300">
-                                <h4 id="process-phase" class="text-blue-600 mb-12"
-                                    style="font-family: 'Inter', sans-serif;">Phase 1</h4>
-                                <h3 id="process-title" class="text-5xl md:text-7xl font-medium mb-12 text-white"
-                                    style="font-family: 'Inter', sans-serif;">
-                                    Assess</h3>
-                                <p id="process-desc" class="text-xl text-zinc-400 max-w-2xl leading-relaxed">
-                                    We examine your workflows, systems, data, and priorities to identify the practical
-                                    AI opportunities that are worth pursuing.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 6. FOUNDER / ABOUT SECTION -->
-            <section id="founder" class="py-32 px-6 md:px-12 bg-white border-t b-border-10">
-                <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-                    <div class="lg:col-span-4">
-                        <div class="aspect-square max-w-sm overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl">
-                            <picture>
-                                <source srcset="assets/portfolio/eto-founder.webp" type="image/webp">
-                                <img src="assets/portfolio/eto-founder.png" alt="Eto, founder of TEQQI"
-                                    loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
-                            </picture>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-8">
-                        <span class="text-[10px] font-mono uppercase tracking-[0.6em] text-blue-600 mb-8 block">Founder
-                            Led</span>
-                        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter text-zinc-900 mb-8">Meet
-                            Eto</h2>
-                        <p class="text-xl md:text-2xl text-zinc-600 font-light leading-relaxed max-w-3xl mb-8">
-                            TEQQI is a founder-led AI digital transformation consultancy. Eto works closely with clients
-                            to understand how their organization operates, focus the opportunity, and guide each
-                            engagement from strategy through delivery.
-                        </p>
-                        <p class="text-zinc-600 text-lg leading-relaxed max-w-3xl mb-10">
-                            The focus is practical: AI-enabled improvements that fit the organization, support its
-                            people, and remain useful long after launch.
-                        </p>
-                        <div class="flex flex-wrap gap-3 mb-10">
-                            <span class="px-5 py-3 border b-border-10 text-xs font-bold uppercase tracking-widest">Client
-                                focused</span>
-                            <span class="px-5 py-3 border b-border-10 text-xs font-bold uppercase tracking-widest">Founder
-                                led</span>
-                            <span class="px-5 py-3 border b-border-10 text-xs font-bold uppercase tracking-widest">Built
-                                for growth</span>
-                        </div>
-                        <a href="mailto:eto@byteqqi.com"
-                            class="inline-block px-8 py-4 bg-black text-white font-bold uppercase tracking-widest text-xs hover:bg-blue-600 transition-colors">
-                            Contact Eto
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 7. WHY CHOOSE YOU -->
-            <!-- 7. WHY CHOOSE YOU (V3: Fixed Background with Fade) -->
-            <section id="why-scroll" class="relative bg-black text-white w-[100vw] ml-[calc(-50vw+50%)]">
-                <!-- STICKY BACKGROUND LAYER - Scrolls with section, stays in view while inside -->
-                <div class="sticky top-0 h-screen w-full z-0 overflow-hidden" id="why-bg-container">
-                    <!-- BG 1: Outcomes (Base Layer - Always Visible) -->
-                    <div id="why-bg-0" class="absolute inset-0 w-full h-full" style="opacity: 1;">
-                        <img class="w-full h-full object-cover"
-                            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2000"
-                            alt="Strategic Planning">
-                        <div class="absolute inset-0 bg-black/70"></div>
-                    </div>
-
-                    <!-- BG 2: Constraints -->
-                    <div id="why-bg-1" class="absolute inset-0 w-full h-full" style="opacity: 0;">
-                        <img class="w-full h-full object-cover"
-                            src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=2000"
-                            alt="Real World Constraints">
-                        <div class="absolute inset-0 bg-black/70"></div>
-                    </div>
-
-                    <!-- BG 3: Architecture -->
-                    <div id="why-bg-2" class="absolute inset-0 w-full h-full" style="opacity: 0;">
-                        <img class="w-full h-full object-cover"
-                            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2000"
-                            alt="Scalable Architecture">
-                        <div class="absolute inset-0 bg-black/70"></div>
-                    </div>
-
-                    <!-- BG 4: Clarity -->
-                    <div id="why-bg-3" class="absolute inset-0 w-full h-full" style="opacity: 0;">
-                        <img class="w-full h-full object-cover"
-                            src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=2000"
-                            alt="Clarity">
-                        <div class="absolute inset-0 bg-black/70"></div>
-                    </div>
-                </div>
-
-                <!-- CONTENT LAYER (Scrolls over sticky background) -->
-                <div
-                    class="relative z-10 max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 px-6 md:px-12 -mt-[100vh]">
-
-                    <!-- Left Column: Sticky Icons & Title -->
-                    <div
-                        class="lg:col-span-4 hidden lg:flex flex-col justify-center h-screen sticky top-0 px-6 md:px-12">
-                        <div>
-                            <span class="text-[10px] font-mono uppercase tracking-[0.6em] text-zinc-500 mb-8 block">Why
-                                Teqqi</span>
-                            <h2
-                                class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none text-white mb-16">
-                                Built for<br>Meaningful Change
-                            </h2>
-                            <div class="flex flex-col gap-8 border-l border-zinc-800 pl-8">
-                                <!-- Icon 1 -->
-                                <div id="why-icon-0"
-                                    class="flex items-center gap-6 transition-all duration-500 opacity-100 translate-x-0 scale-100">
-                                    <i data-lucide="target" class="w-8 h-8 text-blue-500"></i>
-                                    <span class="text-sm uppercase tracking-widest text-white font-bold"
-                                    style="font-family: 'Inter', sans-serif;">Business First</span>
-                                </div>
-                                <!-- Icon 2 -->
-                                <div id="why-icon-1"
-                                    class="flex items-center gap-6 transition-all duration-500 opacity-40 -translate-x-2 scale-95">
-                                    <i data-lucide="users" class="w-8 h-8 text-zinc-500"></i>
-                                    <span class="text-sm uppercase tracking-widest text-zinc-500"
-                                    style="font-family: 'Inter', sans-serif;">Practicality</span>
-                                </div>
-                                <!-- Icon 3 -->
-                                <div id="why-icon-2"
-                                    class="flex items-center gap-6 transition-all duration-500 opacity-40 -translate-x-2 scale-95">
-                                    <i data-lucide="trending-up" class="w-8 h-8 text-zinc-500"></i>
-                                    <span class="text-sm uppercase tracking-widest text-zinc-500"
-                                    style="font-family: 'Inter', sans-serif;">Adoption</span>
-                                </div>
-                                <!-- Icon 4 -->
-                                <div id="why-icon-3"
-                                    class="flex items-center gap-6 transition-all duration-500 opacity-40 -translate-x-2 scale-95">
-                                    <i data-lucide="message-square" class="w-8 h-8 text-zinc-500"></i>
-                                    <span class="text-sm uppercase tracking-widest text-zinc-500"
-                                    style="font-family: 'Inter', sans-serif;">Clarity</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Scrolling Text Blocks -->
-                    <div class="lg:col-span-8 flex flex-col pt-[20vh] pb-[20vh]">
-                        <!-- Block 1 -->
-                        <div class="why-block min-h-[100vh] flex flex-col justify-center px-6 md:px-12 lg:pl-32"
-                            data-index="0">
-                            <span class="text-blue-500 text-sm mb-4 block lg:hidden"
-                                style="font-family: 'Inter', sans-serif;">01. Business First</span>
-                            <h3 class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white"
-                                style="font-family: 'Inter', sans-serif;">Business Problems<br>Before AI Tools</h3>
-                            <p class="text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-xl"
-                                style="font-family: 'Inter', sans-serif;">
-                                We start with the way work gets done, the decisions that need to improve, and the people
-                                affected. AI is valuable only when it helps solve a real organizational problem.
-                            </p>
-                        </div>
-
-                        <!-- Block 2 -->
-                        <div class="why-block min-h-[100vh] flex flex-col justify-center px-6 md:px-12 lg:pl-32"
-                            data-index="1">
-                            <span class="text-blue-500 text-sm mb-4 block lg:hidden"
-                                style="font-family: 'Inter', sans-serif;">02. Practicality</span>
-                            <h3 class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white"
-                                style="font-family: 'Inter', sans-serif;">Practical by<br>Design</h3>
-                            <p class="text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-xl"
-                                style="font-family: 'Inter', sans-serif;">
-                                We work within real timelines, budgets, approval processes, and team capacity. The goal
-                                is a change your organization can understand, maintain, and use confidently.
-                            </p>
-                        </div>
-
-                        <!-- Block 3 -->
-                        <div class="why-block min-h-[100vh] flex flex-col justify-center px-6 md:px-12 lg:pl-32"
-                            data-index="2">
-                            <span class="text-blue-500 text-sm mb-4 block lg:hidden"
-                                style="font-family: 'Inter', sans-serif;">03. Adoption</span>
-                            <h3 class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white"
-                                style="font-family: 'Inter', sans-serif;">Adoption is Part<br>of Delivery</h3>
-                            <p class="text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-xl"
-                                style="font-family: 'Inter', sans-serif;">
-                                New tools only create value when people can use them. We plan for ownership, enablement,
-                                and ongoing improvement from the start.
-                            </p>
-                        </div>
-
-                        <!-- Block 4 -->
-                        <div class="why-block min-h-[100vh] flex flex-col justify-center px-6 md:px-12 lg:pl-32"
-                            data-index="3">
-                            <span class="text-blue-500 text-sm mb-4 block lg:hidden"
-                                style="font-family: 'Inter', sans-serif;">04. Clarity</span>
-                            <h3 class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white"
-                                style="font-family: 'Inter', sans-serif;">No Jargon,<br>Just Clarity</h3>
-                            <p class="text-xl md:text-2xl text-zinc-300 leading-relaxed max-w-xl"
-                                style="font-family: 'Inter', sans-serif;">
-                                We speak your language. We explain technical concepts in plain English so you can
-                                make informed decisions without a CS degree.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 8. FINAL CTA -->
-            <section class="py-48 px-6 md:px-12 bg-white border-t border-zinc-100 text-center">
-                <div class="max-w-4xl mx-auto">
-                    <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-8 text-zinc-900">
-                        Let’s Make AI Work for Your Organization
-                    </h2>
-                    <p class="text-zinc-600 text-lg mb-12 max-w-2xl mx-auto">
-                        Whether you are assessing opportunities or preparing to implement, we can help you define a
-                        practical next step.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-                        <a href="https://calendly.com/myteqqi/30min"
-                            class="px-10 py-5 bg-black text-white font-bold uppercase tracking-widest text-sm hover:bg-zinc-800 transition-colors w-full sm:w-auto">
-                            Discuss a Project
-                        </a>
-                        <span class="text-zinc-400 font-mono text-xs uppercase tracking-widest">or</span>
-                        <a href="mailto:info@byteqqi.com"
-                            class="px-10 py-5 border border-zinc-200 text-zinc-900 font-bold uppercase tracking-widest text-sm hover:bg-black hover:text-white transition-colors w-full sm:w-auto">
-                            Contact Us to Get Started
-                        </a>
-                    </div>
-                </div>
-            </section>
+      </div>
+    </section>
+    <section class="statement-section" aria-label="How TEQQI works">
+      <svg class="statement-wave" viewBox="0 0 1680 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="continuation-haze" x="-20%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="15"></feGaussianBlur></filter>
+          <filter id="continuation-glow" x="-20%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="4.5"></feGaussianBlur></filter>
+          <linearGradient id="continuation-silver" x1="215" y1="0" x2="-150" y2="165" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f2f2ec"></stop><stop offset=".36" stop-color="#8d8d89"></stop><stop offset=".78" stop-color="#2a2a29"></stop><stop offset="1" stop-color="#121212"></stop></linearGradient>
+        </defs>
+        <path class="continuation-halo" d="M 215 0 C 110 24, -40 89, -150 165"></path>
+        <path class="continuation-glow" d="M 215 0 C 110 24, -40 89, -150 165"></path>
+        <path class="continuation-core" d="M 215 0 C 110 24, -40 89, -150 165"></path>
+      </svg>
+      <p class="scroll-statement">TEQQI helps private equity firms and their portfolio companies turn AI strategy into measurable operating improvements. We identify where AI can create the most value, put it to work in day-to-day operations, and equip teams to use and govern it. We track what changes in the business and how those gains translate into EBITDA impact.</p>
+    </section>
+    <section class="services-section" aria-labelledby="services-title">
+      <div class="services-layout">
+        <div class="services-intro">
+          <p class="section-label">AI transformation services</p>
+          <h2 id="services-title">From AI strategy to measurable operating gains.</h2>
+          <span class="services-mark" aria-hidden="true">+</span>
         </div>
-        <!-- Footer -->
-        <footer class="py-24 px-8 md:px-12 bg-white border-t b-border-10">
-            <div class="max-w-[1400px] mx-auto">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-24 lg:mb-48">
-                    <div>
-                        <h3 class="text-[10px] font-mono tracking-[0.6em] uppercase text-zinc-500 mb-8 lg:mb-12">
-                            Inquiries</h3>
-                        <a href="mailto:info@byteqqi.com"
-                            class="hero-title !text-3xl md:!text-5xl lg:!text-7xl hover:italic transition-all duration-500 border-b b-border-10 hover:border-black inline-block leading-none text-zinc-900">
-                            info@byteqqi.com
-                        </a>
-                    </div>
-                    <div class="flex lg:justify-end items-start lg:items-end mt-8 lg:mt-0">
-                        <div class="flex gap-12 lg:gap-24">
-                            <a href="https://www.linkedin.com/company/theteqqi"
-                                class="text-[10px] font-mono font-bold tracking-[0.4em] uppercase hover:text-blue-600 transition-colors text-zinc-600">LinkedIn</a>
-                            <a href="https://www.instagram.com/THETEQQI"
-                                class="text-[10px] font-mono font-bold tracking-[0.4em] uppercase hover:text-blue-600 transition-colors text-zinc-600">Instagram</a>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="flex flex-col md:flex-row justify-between items-center text-[9px] font-mono tracking-[0.5em] text-zinc-400 uppercase pt-12 border-t b-border-10">
-                    <span>© 2026 Teqqi Consulting</span>
-                </div>
+        <div class="service-cards">
+          <article class="service-card service-card--dark">
+            <div class="service-card-copy">
+              <span class="service-number">01</span>
+              <h3>Strategy &amp; Assessment</h3>
+              <p>Find where AI can make the biggest difference in your operations. We assess your workflows, systems, and data, then rank opportunities by potential financial impact and effort so you know where to start.</p>
+              <a href="rebuild/services.html">Explore AI assessment <span aria-hidden="true">↗</span></a>
             </div>
-        </footer>
-    </div>
+            <img class="service-diagram" src="TEQQI-Strategy-Assessment.svg" alt="" aria-hidden="true">
+          </article>
+          <article class="service-card service-card--dark">
+            <div class="service-card-copy">
+              <span class="service-number">02</span>
+              <h3>Implementation &amp; Integration</h3>
+              <p>Put AI to work in your day-to-day operations. We redesign workflows, connect the systems your teams already use, and build in human review where needed. We measure what changes in processing time, error rates, and operating costs.</p>
+              <a href="rebuild/services.html">Explore AI implementation <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="service-diagram" src="TEQQI-Implementation-Integration.svg" alt="" aria-hidden="true">
+          </article>
+          <article class="service-card service-card--dark">
+            <div class="service-card-copy">
+              <span class="service-number">03</span>
+              <h3>Change Management, Governance &amp; Training</h3>
+              <p>Give your teams the skills and rules they need to use AI confidently. We train people on their actual workflows and define who owns each process, what data can be used, and when human review is required.</p>
+              <a href="rebuild/services.html">Explore change management &amp; training <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="service-diagram" src="TEQQI-Adoption-Governance-Training.svg" alt="" aria-hidden="true">
+          </article>
+          <article class="service-card service-card--dark">
+            <div class="service-card-copy">
+              <span class="service-number">04</span>
+              <h3>Managed AI &amp; Optimization</h3>
+              <p>Keep your AI workflows performing as your business changes. We monitor performance and running costs, resolve issues, and refine workflows as volumes grow or systems change. We track whether the efficiency gains hold over time.</p>
+              <a href="rebuild/services.html">Explore managed AI services <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="service-diagram" src="TEQQI-Managed-AI-Optimization.svg" alt="" aria-hidden="true">
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="benefits-section" aria-labelledby="benefits-title">
+      <header class="benefits-heading">
+        <p class="section-label">The business case</p>
+        <h2 id="benefits-title">What efficiency looks like in practice</h2>
+        <p>The opportunities look different in every portfolio company. We start with how the business operates, identify where AI can make a measurable difference, and track what changes in cost, capacity, and quality.</p>
+      </header>
+      <div class="benefits-scroll">
+        <div class="benefits-pin">
+          <div class="benefit-backgrounds" aria-hidden="true">
+        <div class="benefit-background is-active" data-benefit-background="0" style="background-image: url('rebuild/assets/images/Lower operating costs.png');"></div>
+        <div class="benefit-background" data-benefit-background="1" style="background-image: url('rebuild/assets/images/Increase operating capacity.png');"></div>
+        <div class="benefit-background" data-benefit-background="2" style="background-image: url('rebuild/assets/images/Improve operating reliability.png');"></div>
+          </div>
+          <div class="benefit-shade" aria-hidden="true"></div>
+          <div class="benefit-content">
+            <div class="benefit-count" aria-hidden="true"><span class="is-active">01</span><span>02</span><span>03</span></div>
+            <article class="benefit-panel is-active" data-benefit-panel="0">
+              <p class="benefit-kicker">Operational improvement</p>
+              <h3>Lower operating costs</h3>
+              <p>Reduce repetitive work and costly rework. Track whether those gains translate into lower overtime, outside spend, or cost per transaction.</p>
+            </article>
+            <article class="benefit-panel" data-benefit-panel="1" aria-hidden="true">
+              <p class="benefit-kicker">Operational improvement</p>
+              <h3>Increase operating capacity</h3>
+              <p>Help teams handle more volume with the resources they already have. Measure how much work they can take on and how quickly it moves.</p>
+            </article>
+            <article class="benefit-panel" data-benefit-panel="2" aria-hidden="true">
+              <p class="benefit-kicker">Operational improvement</p>
+              <h3>Improve operating reliability</h3>
+              <p>Give teams clearer handoffs, more consistent outputs, and visibility into exceptions. Track errors, delays, and work that has to be done twice.</p>
+            </article>
+            <div class="benefit-progress" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+        <div class="benefit-triggers" aria-hidden="true">
+          <div data-benefit-trigger="0"></div>
+          <div data-benefit-trigger="1"></div>
+          <div data-benefit-trigger="2"></div>
+        </div>
+      </div>
+    </section>
+    <section class="process-section" aria-labelledby="process-title">
+      <div class="process-backdrop" aria-hidden="true">
+        <span class="process-glow process-glow--one"></span>
+        <span class="process-glow process-glow--two"></span>
+        <span class="process-grid"></span>
+      </div>
+      <header class="process-heading">
+        <p class="section-label">How TEQQI works</p>
+        <h2 id="process-title">From the first assessment to everyday operations.</h2>
+      </header>
+      <div class="process-steps">
+        <article class="process-step process-step--assess">
+          <span class="process-number">Step 1</span>
+          <div>
+            <h3>Assess</h3>
+            <p>We map how work gets done today, establish a baseline for cost, time, and quality, and agree on where to start.</p>
+          </div>
+        </article>
+        <article class="process-step process-step--implement">
+          <span class="process-number">Step 2</span>
+          <div>
+            <h3>Implement</h3>
+            <p>We build and test the AI-enabled workflow in your existing systems, with clear rules for when a person needs to step in.</p>
+          </div>
+        </article>
+        <article class="process-step process-step--adopt">
+          <span class="process-number">Step 3</span>
+          <div>
+            <h3>Adopt</h3>
+            <p>We roll it out with the people who do the work, train them on real scenarios, and agree on who owns the process and handles exceptions.</p>
+          </div>
+        </article>
+        <article class="process-step process-step--optimize">
+          <span class="process-number">Step 4</span>
+          <div>
+            <h3>Optimize</h3>
+            <p>We compare performance with the baseline, refine what’s running, and work with finance to assess which gains translate into lower costs or EBITDA improvement.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="audience-section" aria-labelledby="audience-title">
+      <header class="audience-heading">
+        <p class="audience-label">Who we help</p>
+        <h2 id="audience-title">Built for private equity and the companies it backs.</h2>
+        <p>We work with investment teams and portfolio company leaders to identify where AI can improve operating performance, support profitable growth, and show what changed.</p>
+      </header>
+      <div class="audience-layout">
+        <div class="audience-visual" data-audience-visual data-audience-state="0" aria-hidden="true">
+          <img class="audience-visual-image is-active" data-audience-image="0" src="rebuild/assets/images/who%20we%20help%202.png" alt="">
+          <img class="audience-visual-image" data-audience-image="1" src="rebuild/assets/images/who%20we%20help%201.png" alt="">
+          <img class="audience-visual-image" data-audience-image="2" src="rebuild/assets/images/who%20we%20help%203.png" alt="">
+        </div>
+        <div class="audience-accordion">
+          <article class="audience-item is-active">
+            <h3><button class="audience-trigger" type="button" aria-expanded="true" aria-controls="audience-panel-1" id="audience-trigger-1"><span>Private equity operating partners</span><span class="audience-icon" aria-hidden="true">−</span></button></h3>
+            <div class="audience-panel" id="audience-panel-1" role="region" aria-labelledby="audience-trigger-1">
+              <p>Identify which AI opportunities are worth backing across the portfolio. Prioritize them by potential impact, implementation effort, and readiness.</p>
+            </div>
+          </article>
+          <article class="audience-item">
+            <h3><button class="audience-trigger" type="button" aria-expanded="false" aria-controls="audience-panel-2" id="audience-trigger-2"><span>Portfolio company leaders</span><span class="audience-icon" aria-hidden="true">+</span></button></h3>
+            <div class="audience-panel" id="audience-panel-2" role="region" aria-labelledby="audience-trigger-2" hidden>
+              <p>Put AI to work on the operating and growth priorities that matter to your business. Test the opportunity and use the results to decide where to invest next.</p>
+            </div>
+          </article>
+          <article class="audience-item">
+            <h3><button class="audience-trigger" type="button" aria-expanded="false" aria-controls="audience-panel-3" id="audience-trigger-3"><span>Finance and operations teams</span><span class="audience-icon" aria-hidden="true">+</span></button></h3>
+            <div class="audience-panel" id="audience-panel-3" role="region" aria-labelledby="audience-trigger-3" hidden>
+              <p>Improve the processes you own and measure what changes in cost, capacity, and quality. See which gains translate into savings and what they mean for EBITDA.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="discovery-section" aria-labelledby="discovery-title">
+      <div class="discovery-banner">
+        <div class="discovery-glow" aria-hidden="true"></div>
+        <div class="discovery-content">
+          <h2 id="discovery-title"><span>Where could AI make a difference?</span><span>Let’s find the right place to start.</span></h2>
+          <p>Tell us what you want to improve in your business or across your portfolio. We’ll talk through where AI could help, what success would look like, and how you could measure it.</p>
+          <a class="discovery-cta" href="mailto:info@byteqqi.com?subject=Discovery%20call">Book a discovery call <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="home-footer">
+    <a href="/" aria-label="TEQQI home"><img class="teqqi-logo" src="rebuild/assets/images/logo.png" alt=""></a>
+    <p>AI transformation for private equity and its portfolio companies.</p>
+    <a href="mailto:info@byteqqi.com">info@byteqqi.com ↗</a>
+  </footer>
+  <script>
+    const statement = document.querySelector('.scroll-statement');
+    const words = statement.textContent.trim().split(/\s+/);
+    statement.style.setProperty('--word-count', words.length);
+    statement.textContent = '';
+    words.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.style.setProperty('--word-index', index);
+      statement.append(span, document.createTextNode(' '));
+    });
 
+    const updateStatement = () => {
+      const rect = statement.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (viewport * 0.88 - rect.top) / (rect.height + viewport * 0.36)));
+      statement.style.setProperty('--reveal', progress);
+    };
 
-    <script>
-        // Init Lucide
-        lucide.createIcons();
-        gsap.registerPlugin(ScrollTrigger);
+    addEventListener('scroll', updateStatement, { passive: true });
+    addEventListener('resize', updateStatement);
+    updateStatement();
 
+    const benefitTriggers = document.querySelectorAll('[data-benefit-trigger]');
+    const setBenefit = (index) => {
+      document.querySelectorAll('[data-benefit-background]').forEach((background) => background.classList.toggle('is-active', Number(background.dataset.benefitBackground) === index));
+      document.querySelectorAll('[data-benefit-panel]').forEach((panel) => {
+        const active = Number(panel.dataset.benefitPanel) === index;
+        panel.classList.toggle('is-active', active);
+        panel.setAttribute('aria-hidden', String(!active));
+      });
+      document.querySelectorAll('.benefit-count span').forEach((count, countIndex) => count.classList.toggle('is-active', countIndex === index));
+      document.documentElement.style.setProperty('--benefit-progress', `${(index + 1) / benefitTriggers.length}`);
+    };
+    const benefitObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setBenefit(Number(entry.target.dataset.benefitTrigger));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    benefitTriggers.forEach((trigger) => benefitObserver.observe(trigger));
 
-        let menuOpen = false;
-        let currentPage = 'home';
-
-
-
-        // Nav Trigger
-        // Comprehensive scroll-based nav theme detection
-        const darkLogo = "https://i.imgur.com/lnicB4c.png"; // For light backgrounds
-        const lightLogo = "https://i.imgur.com/LkLSQpr.png"; // For dark backgrounds
-        let currentNavTheme = 'dark'; // Start with dark theme (hero is dark)
-
-        function isNavOverDarkSection() {
-            // Define all dark section selectors
-            const darkSelectors = [
-                '.bg-\\[\\#080808\\]',
-                '.bg-\\[\\#0c0c0c\\]',
-                '.bg-zinc-900',
-                '.bg-zinc-950',
-                '.bg-black',
-                '.pinned-section.bg-zinc-900',
-                '#approach',
-                '#why-scroll'
-            ];
-
-            const navHeight = 80; // Approximate nav bar height/position to check
-
-            // Check each dark selector
-            for (const selector of darkSelectors) {
-                try {
-                    const elements = document.querySelectorAll(selector);
-                    for (const el of elements) {
-                        const rect = el.getBoundingClientRect();
-                        // Check if this dark section overlaps with the nav position
-                        if (rect.top <= navHeight && rect.bottom >= navHeight) {
-                            return true;
-                        }
-                    }
-                } catch (e) {
-                    // Skip invalid selectors
-                }
-            }
-            return false;
-        }
-
-        function updateNavTheme() {
-            if (menuOpen) return; // Don't update while menu is open
-
-            const shouldBeDark = isNavOverDarkSection();
-            const newTheme = shouldBeDark ? 'dark' : 'light';
-
-            if (newTheme !== currentNavTheme) {
-                currentNavTheme = newTheme;
-                const navBtn = document.getElementById('nav-trigger');
-                const logo = document.getElementById('main-logo');
-
-                if (shouldBeDark) {
-                    // Over dark section: use light logo, remove dark theme from button
-                    navBtn.classList.remove('nav-dark-theme');
-                    gsap.to(logo, {
-                        opacity: 0, duration: 0.15, onComplete: () => {
-                            logo.src = lightLogo;
-                            gsap.to(logo, { opacity: 1, duration: 0.15 });
-                        }
-                    });
-                } else {
-                    // Over light section: use dark logo, add dark theme to button
-                    navBtn.classList.add('nav-dark-theme');
-                    gsap.to(logo, {
-                        opacity: 0, duration: 0.15, onComplete: () => {
-                            logo.src = darkLogo;
-                            gsap.to(logo, { opacity: 1, duration: 0.15 });
-                        }
-                    });
-                }
-            }
-        }
-
-        // Throttled scroll handler for performance
-        let scrollTimeout;
-        window.addEventListener('scroll', () => {
-            if (scrollTimeout) return;
-            scrollTimeout = setTimeout(() => {
-                updateNavTheme();
-                scrollTimeout = null;
-            }, 50);
-        }, { passive: true });
-
-        // Initial check
-        updateNavTheme();
-
-
-        const navTrigger = document.getElementById('nav-trigger');
-        const menuContainer = document.getElementById('menu-container');
-        const navLabel = document.getElementById('nav-label');
-        const navIcon = document.getElementById('nav-icon');
-        const menuLinks = document.querySelectorAll('.menu-link');
-
-
-        navTrigger.addEventListener('click', () => {
-            menuOpen = !menuOpen;
-            if (menuOpen) {
-                gsap.to(menuContainer, { y: 0, duration: 1.2, ease: "expo.inOut", pointerEvents: "all" });
-                document.body.classList.add('menu-open');
-                navLabel.textContent = 'Close';
-                navIcon.classList.add('rotate-45');
-                // Ensure white logo and original theme when menu is open
-                document.getElementById('main-logo').src = "https://i.imgur.com/LkLSQpr.png";
-                navTrigger.classList.remove('nav-dark-theme');
-            } else {
-                gsap.to(menuContainer, { y: "-100%", duration: 1, ease: "expo.inOut", pointerEvents: "none" });
-                document.body.classList.remove('menu-open');
-                navLabel.textContent = 'Menu';
-                navIcon.classList.remove('rotate-45');
-                // Restore correct logo and theme based on scroll position using our new detection
-                currentNavTheme = ''; // Reset to force update
-                updateNavTheme();
-                // Close dropdown if open when closing menu
-                const submenu = document.getElementById('services-submenu');
-                const chevron = document.getElementById('services-chevron');
-                submenu.classList.add('hidden');
-                submenu.style.height = '0px';
-                chevron.classList.remove('rotate-180');
-            }
+    document.querySelectorAll('.audience-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const items = [...document.querySelectorAll('.audience-item')];
+        const visual = document.querySelector('[data-audience-visual]');
+        items.forEach((item, index) => {
+          const active = item.contains(trigger);
+          const button = item.querySelector('.audience-trigger');
+          const panel = item.querySelector('.audience-panel');
+          item.classList.toggle('is-active', active);
+          button.setAttribute('aria-expanded', String(active));
+          button.querySelector('.audience-icon').textContent = active ? '−' : '+';
+          panel.hidden = !active;
+          if (active && visual) {
+            visual.dataset.audienceState = String(index);
+            visual.querySelectorAll('[data-audience-image]').forEach((image) => {
+              image.classList.toggle('is-active', Number(image.dataset.audienceImage) === index);
+            });
+          }
         });
-
-        function toggleServicesDropdown() {
-            const submenu = document.getElementById('services-submenu');
-            const chevron = document.getElementById('services-chevron');
-            const isHidden = submenu.classList.contains('hidden');
-
-            if (isHidden) {
-                submenu.classList.remove('hidden');
-                gsap.fromTo(submenu, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: 0.8, ease: "expo.out" });
-                chevron.classList.add('rotate-180');
-            } else {
-                gsap.to(submenu, {
-                    height: 0, opacity: 0, duration: 0.5, ease: "expo.inOut", onComplete: () => {
-                        submenu.classList.add('hidden');
-                    }
-                });
-                chevron.classList.remove('rotate-180');
-            }
-        }
-
-        function scrollToAbout() {
-            // Close menu first
-            menuOpen = false;
-            gsap.to(menuContainer, { y: "-100%", duration: 1, ease: "expo.inOut", pointerEvents: "none" });
-            document.body.classList.remove('menu-open');
-            navLabel.textContent = 'Menu';
-            navIcon.classList.remove('rotate-45');
-
-            // Ensure we are on home view
-            if (currentPage !== 'home') {
-                navigate('home');
-            }
-
-            // Wait for the menu transition, then scroll to the permanent About section.
-            setTimeout(() => {
-                document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 500);
-        }
-
-        // Handle #about hash on load
-        window.addEventListener('load', () => {
-            if (window.location.hash === '#about') {
-                setTimeout(scrollToAbout, 1000);
-            }
-        });
-
-
-        // Menu Hover Logic
-        const menuImgs = document.querySelectorAll('.menu-img');
-        menuLinks.forEach((link) => {
-            link.addEventListener('mouseenter', () => {
-                const idx = link.getAttribute('data-idx');
-                menuImgs.forEach((img, i) => {
-                    gsap.to(img, { opacity: i == idx ? 1 : 0, scale: i == idx ? 1 : 1.1, duration: 0.8, ease: "power2.out" });
-                });
-            });
-        });
-
-
-        // Navigation Engine
-        function navigate(view) {
-            currentPage = view;
-            window.scrollTo(0, 0);
-            const homeView = document.getElementById('home-view');
-            const aboutView = document.getElementById('about-view');
-
-            // Close menu if open
-            if (menuOpen) {
-                menuOpen = false;
-                gsap.to(menuContainer, { y: "-100%", duration: 1, ease: "expo.inOut", pointerEvents: "none" });
-                document.body.classList.remove('menu-open');
-                navLabel.textContent = 'Menu';
-                navIcon.classList.remove('rotate-45');
-            }
-
-
-            if (view === 'home') { homeView.classList.remove('hidden-section'); aboutView.classList.add('hidden-section'); }
-            else { homeView.classList.add('hidden-section'); aboutView.classList.remove('hidden-section'); }
-
-            ScrollTrigger.getAll().forEach(t => t.kill());
-            initAnimations();
-        }
-
-
-        // Animation Engine
-        function initAnimations() {
-            // Hero Scroll Effect
-            initPinnedPanels();
-
-            // Existing reveals
-            gsap.to(".mask-inner", { y: 0, duration: 1.5, ease: "expo.out", stagger: 0.1, delay: 0.2 });
-
-            gsap.utils.toArray(".reveal-item").forEach((item) => {
-                gsap.from(item, { opacity: 0, y: 60, duration: 1.4, scrollTrigger: { trigger: item, start: "top 90%" } });
-            });
-
-            // Refresh ScrollTrigger after a slight delay to ensure layout is settled
-            setTimeout(() => ScrollTrigger.refresh(), 500);
-        }
-
-        function initPinnedPanels() {
-            var panels = gsap.utils.toArray(".pinned-section");
-            if (panels.length === 0) return; // Safety check
-            panels.pop();
-
-            panels.forEach((panel, i) => {
-                let innerpanel = panel.querySelector(".pinned-section-inner");
-                if (!innerpanel) return;
-
-                let panelHeight = innerpanel.offsetHeight;
-                let windowHeight = window.innerHeight;
-                let difference = panelHeight - windowHeight;
-                let fakeScrollRatio = difference > 0 ? (difference / (difference + windowHeight)) : 0;
-
-                if (fakeScrollRatio) {
-                    panel.style.marginBottom = panelHeight * fakeScrollRatio + "px";
-                }
-
-                let tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: panel,
-                        start: "bottom bottom",
-                        end: () => fakeScrollRatio ? `+=${innerpanel.offsetHeight}` : "bottom top",
-                        pinSpacing: false,
-                        pin: true,
-                        scrub: 1.5
-                    }
-                });
-
-                if (fakeScrollRatio) {
-                    tl.to(innerpanel, { yPercent: -100, y: window.innerHeight, duration: 1 / (1 - fakeScrollRatio) - 1, ease: "none" });
-                }
-
-                tl.fromTo(panel, { scale: 1, opacity: 1 }, { scale: 0.7, opacity: 0.5, duration: 0.9 })
-                    .to(panel, { opacity: 0, duration: 0.1 });
-            });
-        }
-
-
-        // Process Section Logic
-        const processSteps = [
-            {
-                id: 1,
-                title: "Assess",
-                desc: "We map workflows, systems, data, and pain points to find practical AI opportunities and understand what needs to be true for them to work."
-            },
-            {
-                id: 2,
-                title: "Design",
-                desc: "We prioritize the opportunity, define the operating model, and create a practical roadmap for the people, systems, and technology involved."
-            },
-            {
-                id: 3,
-                title: "Implement",
-                desc: "We build, configure, or integrate the right AI-enabled workflows, applications, and internal tools with focused delivery and testing."
-            },
-            {
-                id: 4,
-                title: "Adopt",
-                desc: "We help your team understand the new way of working through clear documentation, enablement, and practical handover."
-            },
-            {
-                id: 5,
-                title: "Optimize",
-                desc: "We review what is working, refine the solution, and identify the next improvements that will create meaningful value."
-            }
-        ];
-
-        let currentProcessStep = 0; // Renamed to avoid conflict
-
-        function setProcessStep(index) {
-            currentProcessStep = index; // Update current step
-            const content = document.getElementById('process-content');
-
-            // Fade out
-            content.style.opacity = '0';
-
-            setTimeout(() => {
-                // Update Content
-                const step = processSteps[index];
-                document.getElementById('process-phase').innerText = `Phase ${step.id}`;
-                document.getElementById('process-title').innerText = step.title;
-                document.getElementById('process-desc').innerText = step.desc;
-
-                // Update Active States for Buttons
-                processSteps.forEach((_, i) => {
-                    // const btn = document.getElementById(`process-btn-${i}`); // This element doesn't exist in the HTML for process steps
-                    const num = document.getElementById(`process-num-${i}`);
-                    const txt = document.getElementById(`process-txt-${i}`);
-
-                    if (i === index) {
-                        // Active Style
-                        num.className = "w-10 h-10 rounded-full border border-blue-600 text-blue-600 flex items-center justify-center text-sm opacity-100 transition-all";
-                        txt.className = "text-xl font-medium text-white transition-colors";
-                    } else {
-                        // Inactive Style
-                        num.className = "w-10 h-10 rounded-full border border-zinc-800 text-zinc-500 flex items-center justify-center text-sm opacity-60 group-hover:border-zinc-600 transition-all";
-                        txt.className = "text-xl font-medium text-zinc-500 group-hover:text-zinc-300 transition-colors";
-                    }
-                });
-
-                // Fade in
-                content.style.opacity = '1';
-            }, 300);
-        }
-
-        // Initialize Scroll-Triggered 'Why Us' Section
-        function initWhyScroll() {
-            console.log('Teqqi: Initializing Built for Growth Scroll');
-
-            const whySection = document.getElementById('why-scroll');
-            const whyBgContainer = document.getElementById('why-bg-container');
-            const whyBlocks = document.querySelectorAll('.why-block');
-            const whyBgs = [
-                document.getElementById('why-bg-0'),
-                document.getElementById('why-bg-1'),
-                document.getElementById('why-bg-2'),
-                document.getElementById('why-bg-3')
-            ];
-            const whyIcons = [
-                document.getElementById('why-icon-0'),
-                document.getElementById('why-icon-1'),
-                document.getElementById('why-icon-2'),
-                document.getElementById('why-icon-3')
-            ];
-
-            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-                console.error('GSAP or ScrollTrigger not loaded');
-                return;
-            }
-
-            // Background container is always visible - no fade in/out on section enter/leave
-            // It will scroll naturally with the section
-
-            // Helper to update background and icon states
-            function updateState(activeIndex) {
-                // Update backgrounds - base layer (0) always stays visible, others layer on top
-                // This prevents white flicker during transitions
-                whyBgs.forEach((bg, i) => {
-                    if (bg) {
-                        if (i === 0) {
-                            // Base layer always visible
-                            bg.style.opacity = '1';
-                        } else if (i === activeIndex) {
-                            // Active layer fades in on top
-                            gsap.to(bg, { opacity: 1, duration: 0.7, ease: "power2.inOut" });
-                        } else {
-                            // Inactive layers fade out
-                            gsap.to(bg, { opacity: 0, duration: 0.7, ease: "power2.inOut" });
-                        }
-                    }
-                });
-
-                // Update icons
-                whyIcons.forEach((icon, i) => {
-                    if (icon) {
-                        const iconEl = icon.querySelector('i');
-                        const textEl = icon.querySelector('span');
-
-                        if (i === activeIndex) {
-                            gsap.to(icon, { opacity: 1, x: 0, scale: 1, duration: 0.3 });
-                            if (iconEl) {
-                                iconEl.classList.add('text-blue-500');
-                                iconEl.classList.remove('text-zinc-500');
-                            }
-                            if (textEl) {
-                                textEl.classList.add('text-white', 'font-bold');
-                                textEl.classList.remove('text-zinc-500');
-                            }
-                        } else {
-                            gsap.to(icon, { opacity: 0.4, x: -8, scale: 0.95, duration: 0.3 });
-                            if (iconEl) {
-                                iconEl.classList.remove('text-blue-500');
-                                iconEl.classList.add('text-zinc-500');
-                            }
-                            if (textEl) {
-                                textEl.classList.remove('text-white', 'font-bold');
-                                textEl.classList.add('text-zinc-500');
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Set up ScrollTrigger for each content block
-            whyBlocks.forEach((block, i) => {
-                ScrollTrigger.create({
-                    trigger: block,
-                    start: "top center",
-                    end: "bottom center",
-                    onEnter: () => updateState(i),
-                    onEnterBack: () => updateState(i)
-                });
-            });
-
-            // Set initial state
-            updateState(0);
-        }
-
-        document.addEventListener('DOMContentLoaded', initWhyScroll);
-        // Initialize Text Reveal Animation
-        function initTextReveal() {
-            const ongoingText = new SplitType('#ongoing-support-text', { types: 'lines,words', lineClass: 'line', wordClass: 'word' });
-
-            // Initially set opacity to 0 to avoid flash of un-animated text
-            gsap.set('#ongoing-support-text .word', { opacity: 0, yPercent: 100 });
-
-            ScrollTrigger.create({
-                trigger: '#ongoing-support-text',
-                start: 'top 80%', // Start animation when top of text hits 80% viewport height
-                onEnter: () => {
-                    gsap.to('#ongoing-support-text .word', {
-                        duration: 0.8,
-                        yPercent: 0,
-                        opacity: 1,
-                        stagger: 0.05,
-                        ease: "expo.out",
-                        overwrite: true
-                    });
-                }
-            });
-        }
-
-        window.addEventListener('load', initAnimations);
-        window.addEventListener('load', initTextReveal);
-    </script>
+      });
+    });
+  </script>
 </body>
-
 </html>

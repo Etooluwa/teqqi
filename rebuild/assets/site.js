@@ -9,7 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Private Equity", "private-equity.html"],
     ["Contact", "contact.html"]
   ];
-  const link = (label, path) => `<a href="${root}/${path}"${active === path ? ' aria-current="page"' : ""}>${label}</a>`;
+  const home = location.protocol === "file:" ? `${root}/index.html` : "/";
+  const link = (label, path) => `<a href="${path === "index.html" ? home : root + "/" + path}"${active === path ? ' aria-current="page"' : ""}>${label}</a>`;
   const nav = navItems.map(([label, path], i) => link(
     `<small aria-hidden="true">0${i + 1}</small><span>${label}</span><span class="nav-arrow" aria-hidden="true">←</span>`, path
   )).join("");
