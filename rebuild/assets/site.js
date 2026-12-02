@@ -11,9 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   const home = location.protocol === "file:" ? `${root}/index.html` : "/";
   const link = (label, path) => `<a href="${path === "index.html" ? home : root + "/" + path}"${active === path ? ' aria-current="page"' : ""}>${label}</a>`;
-  const nav = navItems.map(([label, path], i) => link(
-    `<small aria-hidden="true">0${i + 1}</small><span>${label}</span><span class="nav-arrow" aria-hidden="true">←</span>`, path
-  )).join("");
+  const nav = navItems.map(([label, path], i) => {
+    const slug = path.replace(/\.html$/, "");
+    const href = location.protocol === "file:" ? root + "/" + path : (slug === "index" ? "/" : "/" + slug);
+    return `<a href="${href}"${active === path || active === slug ? ' aria-current="page"' : ""}><small aria-hidden="true">0${i + 1}</small><span>${label}</span><span class="nav-arrow" aria-hidden="true">←</span></a>`;
+  }).join("");
   const header = document.querySelector("[data-site-header]");
   const footer = document.querySelector("[data-site-footer]");
 

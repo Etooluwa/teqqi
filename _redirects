@@ -1,4 +1,12 @@
 /rebuild/ / 302
+/rebuild/services /services 302
+/rebuild/services.html /services 302
+/rebuild/how-we-work /how-we-work 302
+/rebuild/how-we-work.html /how-we-work 302
+/rebuild/private-equity /private-equity 302
+/rebuild/private-equity.html /private-equity 302
+/rebuild/contact /contact 302
+/rebuild/contact.html /contact 302
 /ai-automation.html /ai-workflow-automation.html 301
 /ai-automation /ai-workflow-automation.html 301
 /tech-consulting.html /transformation-assessment.html 301
