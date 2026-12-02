@@ -8,7 +8,7 @@
     event.preventDefault();
 
     const submitButton = form.querySelector('button[type="submit"]');
-    const originalLabel = submitButton.textContent;
+    const originalLabel = Array.from(submitButton.childNodes);
     const payload = Object.fromEntries(new FormData(form).entries());
 
     submitButton.disabled = true;
@@ -37,7 +37,7 @@
       status.textContent = "We couldn’t send this message here. Please email info@byteqqi.com.";
     } finally {
       submitButton.disabled = false;
-      submitButton.textContent = originalLabel;
+      submitButton.replaceChildren(...originalLabel);
     }
   });
 })();
