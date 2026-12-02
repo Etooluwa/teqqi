@@ -207,9 +207,13 @@ h1 { color: #f6f5ef; font-family: "GT Standard L", Arial, sans-serif; font-size:
   .discovery-content h2 span:first-child { white-space: normal; }
 }
 
+@media (max-width: 767px) {
+  #hero-title { font-size: min(9.5vw, 3.85rem); white-space: nowrap; }
+  #hero-title br { display: none; }
+}
+
 @media (max-width: 520px) {
   .hero-grid { padding-left: 1.35rem; padding-right: 1.35rem; }
-  h1 { font-size: clamp(3.65rem, 16.5vw, 5.65rem); }
   .hero-bottom-copy > p:not(.eyebrow) { font-size: 1.06rem; }
   .hero-cta { width: 100%; }
   .hero-workflow { margin-left: -1rem; margin-right: -1rem; max-width: calc(100% + 2rem); width: calc(100% + 2rem); }
