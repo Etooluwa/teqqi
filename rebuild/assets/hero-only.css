@@ -208,7 +208,7 @@ h1 { color: #f6f5ef; font-family: "GT Standard L", Arial, sans-serif; font-size:
 }
 
 @media (max-width: 767px) {
-  #hero-title { font-size: min(9.5vw, 3.85rem); white-space: nowrap; }
+  #hero-title { font-size: min(11.2vw, 4.3rem); white-space: nowrap; }
   #hero-title br { display: none; }
 }
 
