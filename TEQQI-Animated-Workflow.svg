@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title description">
+  <title id="title">TEQQI animated workflow</title>
+  <desc id="description">Glowing arrows carry incoming work through three stations. A separate review path rejoins the main workflow before delivery.</desc>
+  <defs>
+    <radialGradient id="field" cx="50%" cy="64%" r="62%">
+      <stop stop-color="#131314"/>
+      <stop offset=".66" stop-color="#070708"/>
+      <stop offset="1" stop-color="#030303"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".83" y2="1">
+      <stop stop-color="#242425"/>
+      <stop offset=".31" stop-color="#101011"/>
+      <stop offset=".65" stop-color="#0b0b0c"/>
+      <stop offset="1" stop-color="#070708"/>
+    </linearGradient>
+    <linearGradient id="frame" x2=".65" y2="1">
+      <stop stop-color="#68686b"/>
+      <stop offset=".31" stop-color="#242426"/>
+      <stop offset=".8" stop-color="#171719"/>
+      <stop offset="1" stop-color="#252527"/>
+    </linearGradient>
+    <radialGradient id="accent" cx="50%" cy="40%" r="60%">
+      <stop stop-color="#a1a1ad" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#a1a1ad" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="grid-fade">
+      <stop stop-color="white"/>
+      <stop offset=".98" stop-color="black"/>
+    </radialGradient>
+    <mask id="grid-mask">
+      <ellipse cx="720" cy="474" rx="700" ry="315" fill="url(#grid-fade)"/>
+    </mask>
+    <pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M2 6v10" stroke="#77777e" stroke-opacity=".19" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="metal" cx="33%" cy="18%" r="86%">
+      <stop stop-color="#373739"/>
+      <stop offset=".53" stop-color="#1a1a1c"/>
+      <stop offset=".86" stop-color="#101011"/>
+      <stop offset="1" stop-color="#242426"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#88888c"/>
+      <stop offset=".34" stop-color="#414145"/>
+      <stop offset=".8" stop-color="#272729"/>
+      <stop offset="1" stop-color="#525258"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-150%" width="300%" height="400%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="input-upper" d="M173 361 H243 Q267 361 283 379 L342 452 Q362 474 390 474"/>
+    <path id="input-center" d="M173 474 H390"/>
+    <path id="input-lower" d="M173 587 H243 Q267 587 283 569 L342 496 Q362 474 390 474"/>
+    <path id="main" d="M390 474 H1280"/>
+    <path id="review" d="M545 474 Q582 474 603 507 L643 568 Q663 598 700 598 H842 Q879 598 899 568 L940 507 Q962 474 999 474"/>
+    <g id="runner">
+      <path d="M-15 0H8M2-6 8 0 2 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="station">
+      <circle cy="10" r="54" fill="#030303" opacity=".72"/>
+      <circle r="51" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.5"/>
+      <circle r="44" fill="none" stroke="#fff" stroke-opacity=".045"/>
+      <path d="M-28-40a49 49 0 0 1 55-1" fill="none" stroke="#e2e2e6" stroke-opacity=".44" stroke-linecap="round"/>
+      <circle cx="-51" r="2.8" fill="#bababe"/>
+      <circle cx="51" r="2.8" fill="#bababe"/>
+    </g>
+    <g id="port">
+      <rect x="-20" y="-21" width="40" height="42" rx="12" fill="url(#metal)" stroke="url(#rim)"/>
+      <path d="M-6-9h9l4 4v14H-6z M3-9v5h4 M-3 1h7m-7 4h7" fill="none" stroke="#d7d7db" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <style>
+      .moving { color: #eeeeef }
+      .review-flow { color: #e2c49a }
+      .resting { display: none }
+      .label { fill: #b9b9bf; font: 500 15px system-ui, sans-serif; letter-spacing: .015em }
+      @media (prefers-reduced-motion: reduce) {
+        .moving { display: none }
+        .resting { display: inline }
+      }
+    </style>
+  </defs>
+
+  <rect width="1440" height="810" fill="url(#field)"/>
+  <rect x="62" y="261" width="1316" height="437" rx="33" fill="#040404"/>
+  <rect x="72" y="247" width="1296" height="439" rx="31" fill="url(#glass)" stroke="url(#frame)" stroke-width="2"/>
+  <rect x="76" y="251" width="1288" height="431" rx="27" fill="none" stroke="#eee" stroke-opacity=".06"/>
+  <rect x="96" y="276" width="1248" height="381" fill="url(#grid)" mask="url(#grid-mask)"/>
+  <ellipse cx="760" cy="467" rx="560" ry="208" fill="url(#accent)"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#d9d9df" stroke-width="6" opacity=".08" filter="url(#glow)">
+      <use xlink:href="#input-upper"/><use xlink:href="#input-center"/><use xlink:href="#input-lower"/><use xlink:href="#main"/>
+    </g>
+    <g stroke="#65656b" stroke-width="1.7">
+      <use xlink:href="#input-upper"/><use xlink:href="#input-center"/><use xlink:href="#input-lower"/>
+    </g>
+    <use xlink:href="#main" stroke="#85858c" stroke-width="1.8"/>
+    <use xlink:href="#review" stroke="#9e805b" stroke-width="1.6"/>
+  </g>
+
+  <g class="resting" color="#eeeeef">
+    <use xlink:href="#runner" transform="translate(243 361)"/>
+    <use xlink:href="#runner" transform="translate(265 474)"/>
+    <use xlink:href="#runner" transform="translate(243 587)"/>
+    <use xlink:href="#runner" transform="translate(622 474)"/>
+    <use xlink:href="#runner" transform="translate(897 474)"/>
+    <use xlink:href="#runner" transform="translate(1183 474)"/>
+    <use xlink:href="#runner" transform="translate(714 598)" color="#e2c49a"/>
+  </g>
+
+  <g class="moving" filter="url(#glow)" visibility="hidden">
+    <set attributeName="visibility" to="visible" begin="0s" dur="indefinite"/>
+    <use xlink:href="#runner"><animateMotion dur="3.6s" begin="-1.3s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#input-upper"/></animateMotion></use>
+    <use xlink:href="#runner"><animateMotion dur="2.9s" begin="-0.9s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#input-center"/></animateMotion></use>
+    <use xlink:href="#runner"><animateMotion dur="3.6s" begin="-2.1s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#input-lower"/></animateMotion></use>
+    <use xlink:href="#runner"><animateMotion dur="8.8s" begin="-1.7s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#main"/></animateMotion></use>
+    <use xlink:href="#runner"><animateMotion dur="8.8s" begin="-4.6s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#main"/></animateMotion></use>
+    <use xlink:href="#runner"><animateMotion dur="8.8s" begin="-7.5s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#main"/></animateMotion></use>
+    <use xlink:href="#runner" class="review-flow"><animateMotion dur="6.2s" begin="-2.3s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#review"/></animateMotion></use>
+  </g>
+
+  <use xlink:href="#port" transform="translate(153 361)"/>
+  <use xlink:href="#port" transform="translate(153 474)"/>
+  <use xlink:href="#port" transform="translate(153 587)"/>
+  <g transform="translate(442 474)">
+    <use xlink:href="#station"/>
+    <path d="M-20 1h10l5 7H5l5-7h10v14h-40z M-16 1v-9h32v9 M-11-8v-6h22v6" fill="none" stroke="#e2e9d8" stroke-width="1.75" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(769 474)">
+    <use xlink:href="#station"/>
+    <path d="M-13-13h26v26h-26z M-5-5H5V5H-5z M-7-18v5m7-5v5m7-5v5m-14 26v5m7-5v5m7-5v5m-25-25h5m-5 7h5m-5 7h5m26-14h5m-5 7h5m-5 7h5" fill="none" stroke="#e2e9d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(1084 474)">
+    <use xlink:href="#station"/>
+    <path d="M-16-15h32v30h-32z M-8 0l6 6L9-6" fill="none" stroke="#e2e9d8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(771 598)">
+    <circle r="29" fill="url(#metal)" stroke="#ae9471" stroke-width="1.3"/>
+    <circle cy="-7" r="5" fill="none" stroke="#efcd94" stroke-width="1.5"/>
+    <path d="M-10 12v-2a10 8 0 0 1 20 0v2" fill="none" stroke="#efcd94" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1280 474)" fill="#eee">
+    <circle r="20" fill-opacity=".08" stroke="#a0a0a7" stroke-opacity=".68"/>
+    <circle r="12" fill-opacity=".15" stroke="#d5d5db"/>
+    <circle r="4" filter="url(#glow)"/>
+  </g>
+  <g class="label" text-anchor="middle">
+    <text x="442" y="550">Intake</text>
+    <text x="769" y="550">AI processing</text>
+    <text x="1084" y="550">Ready to deliver</text>
+    <text x="771" y="648" fill="#d3bb96">Human review</text>
+  </g>
+</svg>

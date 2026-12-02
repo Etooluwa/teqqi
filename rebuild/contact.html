@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact TEQQI | Book a Discovery Call</title>
+  <meta name="description" content="Start a conversation with TEQQI about the operating priorities, workflows, and AI opportunities worth exploring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/services-page.css">
+  <link rel="stylesheet" href="assets/contact.css">
+  <script src="assets/contact.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="contact-page">
+  <header class="services-header">
+    <a class="services-wordmark" href="index.html" aria-label="TEQQI home"><img class="teqqi-logo" src="assets/images/logo.png" alt=""></a>
+    <button class="nav-trigger" type="button" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="contact-hero__orb contact-hero__orb--one" aria-hidden="true"></div>
+      <div class="contact-hero__orb contact-hero__orb--two" aria-hidden="true"></div>
+      <div class="services-container contact-hero__inner">
+        <div class="contact-hero__content">
+          <p class="kicker">Contact</p>
+          <h1>Let’s find the right place <span>to start.</span></h1>
+          <p class="contact-hero__copy">Tell us what you want to improve in your business or across your portfolio. We’ll talk through where AI could help, what success would look like, and how you could measure it.</p>
+          <a class="text-arrow contact-hero__link" href="#contact-form">Start the conversation <span aria-hidden="true">↓</span></a>
+        </div>
+        <form class="contact-form contact-form--hero" id="contact-form" data-contact-form>
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              <span>Work email</span>
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Company or firm</span>
+              <input name="company" type="text" autocomplete="organization">
+            </label>
+            <label>
+              <span>What would you like to explore?</span>
+              <select name="service">
+                <option value="Strategy &amp; Assessment">Strategy &amp; Assessment</option>
+                <option value="Implementation &amp; Integration">Implementation &amp; Integration</option>
+                <option value="Change Management, Governance &amp; Training">Change Management, Governance &amp; Training</option>
+                <option value="Managed AI &amp; Optimization">Managed AI &amp; Optimization</option>
+                <option value="AI Workflow Pilot">AI Workflow Pilot</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>What would you like to improve?</span>
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+          <div class="contact-form__bottom">
+            <p class="form-note">We use your details only to respond to your enquiry.</p>
+            <button class="button button--accent" type="submit">Send your message <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-status" data-contact-status aria-live="polite" hidden></p>
+          <noscript><p class="form-status form-status--error">Please email <a href="mailto:info@byteqqi.com">info@byteqqi.com</a> to start a conversation.</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-next">
+      <div class="services-container">
+        <p class="kicker">What happens next</p>
+        <div class="contact-next__grid">
+          <article>
+            <span>01</span>
+            <h2>Share the opportunity.</h2>
+            <p>Tell us what is getting in the way and what a better outcome could look like.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h2>Have a working conversation.</h2>
+            <p>We talk through the people, systems, handoffs, and constraints involved.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h2>Define a sensible starting point.</h2>
+            <p>Leave with clarity on whether an assessment, implementation, or focused pilot fits next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="services-footer">
+    <a class="services-wordmark" href="index.html" aria-label="TEQQI home"><img class="teqqi-logo" src="assets/images/logo.png" alt=""></a>
+    <p>AI transformation for private equity and its portfolio companies.</p>
+    <a href="mailto:info@byteqqi.com">info@byteqqi.com <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
