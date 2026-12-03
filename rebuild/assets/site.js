@@ -63,21 +63,31 @@ document.addEventListener("DOMContentLoaded", () => {
     button.setAttribute("aria-expanded", "true");
   });
   let exiting = false;
-  async function dismissMenu() {
+  async function dismissMenu(destination) {
     if (!menu.open || exiting) return;
     exiting = true;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const exit = menu.animate(
+    let exit;
+    if (menu.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      exit = menu.animate(
         [{ transform: getComputedStyle(menu).transform }, { transform: "translateX(100%)" }],
-        { duration: 360, easing: "cubic-bezier(.4,0,.8,.3)", fill: "forwards" }
+        { duration: 420, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" }
       );
       try { await exit.finished; } catch { /* The page may have been left mid-exit. */ }
-      exit.cancel();
     }
+    const shouldNavigate = menu.open && destination;
     if (menu.open) menu.close();
+    exit?.cancel();
     exiting = false;
+    if (shouldNavigate) location.assign(destination);
   }
-  menu.querySelector(".nav-close").addEventListener("click", dismissMenu);
+  menu.querySelector(".nav-close").addEventListener("click", () => dismissMenu());
+  menu.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey || (link.target && link.target !== "_self")) return;
+    event.preventDefault();
+    dismissMenu(link.href);
+  });
   menu.addEventListener("cancel", event => { event.preventDefault(); dismissMenu(); });
   menu.addEventListener("close", () => {
     button.setAttribute("aria-expanded", "false");
