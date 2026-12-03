@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     footer.innerHTML = `
       <div class="wrap">
         <div class="footer-grid">
-          <div><h2>Improve the workflows that drive operating cost.</h2><p>TEQQI helps private equity firms and portfolio companies turn practical AI opportunities into measurable operational improvement.</p><a class="text-link" href="${root}/contact.html">Book a Discovery Call <span aria-hidden="true"><b aria-hidden="true" class="ui-arrow"></b></span></a></div>
+          <div><h2>Improve the workflows that drive operating cost.</h2><p>TEQQI helps private equity firms and portfolio companies turn practical AI opportunities into measurable operational improvement.</p><a class="text-link" href="/contact#contact-form">Book a Discovery Call <span aria-hidden="true"><b aria-hidden="true" class="ui-arrow"></b></span></a></div>
           <div><h2>Explore</h2>${link("Services", "services.html")}${link("How We Work", "how-we-work.html")}${link("AI Workflow Pilot", "ai-workflow-pilot.html")}${link("Private Equity", "private-equity.html")}</div>
           <div><h2>Company</h2>${link("Insights", "insights.html")}${link("About", "about.html")}${link("Contact", "contact.html")}</div>
           <div><h2>Contact</h2><a href="mailto:info@byteqqi.com">info@byteqqi.com</a><a href="https://www.linkedin.com" rel="noreferrer">LinkedIn</a></div>
