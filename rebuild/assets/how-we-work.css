@@ -29,9 +29,9 @@
 .work-flow-node--two { animation-delay: -.9s; }.work-flow-node--three { animation-delay: -1.8s; }.work-flow-node--final { animation-delay: -2.7s; }
 .work-flow-halo { fill: none; stroke: rgba(244, 241, 234, .18); stroke-width: 1; }
 .work-flow-disc { fill: #101010; stroke: rgba(244, 241, 234, .8); stroke-width: 1.4; }
-.work-flow-number { fill: #f4f1ea; font-family: Inter, Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -.04em; }
-.work-flow-name { fill: #d7d5cf; font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 600; }
-.work-flow-node--final .work-flow-disc { stroke: rgba(var(--brand-blue-rgb), .9); }.work-flow-node--final .work-flow-number, .work-flow-node--final .work-flow-name { fill: var(--brand-blue); }
+.work-flow-number { fill: #f4f1ea; font-family: Inter, Arial, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
+.work-flow-name { fill: #f4f1ea; font-family: Inter, Arial, sans-serif; font-size: 26px; font-weight: 600; }
+.work-flow-node--final .work-flow-disc { stroke: rgba(var(--brand-blue-rgb), .9); }.work-flow-node--final .work-flow-number, .work-flow-node--final .work-flow-name { fill: var(--brand-blue-text); }
 .work-flow-end { fill: #0c0c0c; stroke: rgba(var(--brand-blue-rgb), .75); stroke-width: 1.5; filter: url(#flow-glow); }.work-flow-end-core { fill: var(--brand-blue); }
 
 @property --work-edge-sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -89,6 +89,8 @@
 }
 
 @media (max-width: 560px) {
+  .work-flow-number { font-size: 46px; }
+  .work-flow-name { font-size: 38px; }
   .work-container { width: min(calc(100% - 2.25rem), 1460px); }
   .work-hero h1 { font-size: clamp(3.4rem, 15vw, 4.7rem); }
   .work-hero__diagram { min-height: auto; padding: 3.4rem .45rem .45rem; border-radius: 1.15rem; }
