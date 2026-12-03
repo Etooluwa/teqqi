@@ -7,7 +7,8 @@
   position: relative;
   isolation: isolate;
   min-height: 46rem;
-  overflow: hidden;
+  /* Clip the artwork without making the hero scroll independently on anchor jumps. */
+  overflow: clip;
   padding: 12.75rem 0 6.5rem;
   background:
     radial-gradient(circle at 82% 42%, rgba(var(--brand-blue-rgb), .13), transparent 23rem),
@@ -272,6 +273,7 @@
 }
 
 .contact-form--hero {
+  scroll-margin-block-start: 1rem;
   width: 100%;
   align-self: start;
   margin-top: .25rem;
